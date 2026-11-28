@@ -4,12 +4,11 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// Ciclo de 19 dias a partir de 11/11/2026: true = TRABALHO, false = FOLGA
+// Ciclo de 14 dias a partir de 11/11/2026: true = TRABALHO, false = FOLGA
 const List<bool> ciclo = [
   true, true, false, false, false, // 2T 3F
   true, true, false, false, // 2T 2F
   true, true, true, false, false, // 3T 2F
-  true, true, false, false, false, // 2T 3F
 ];
 final DateTime inicio = DateTime.utc(2026, 11, 11);
 
@@ -17,7 +16,7 @@ DateTime soData(DateTime d) => DateTime.utc(d.year, d.month, d.day);
 
 bool ehTrabalho(DateTime d) {
   final diff = soData(d).difference(inicio).inDays;
-  final idx = ((diff % 19) + 19) % 19;
+  final idx = ((diff % ciclo.length) + ciclo.length) % ciclo.length;
   return ciclo[idx];
 }
 
