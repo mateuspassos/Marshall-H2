@@ -1,0 +1,23 @@
+name: escala_h2
+description: Escala H2
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  shared_preferences: ^2.2.3
+dev_dependencies:
+  flutter_launcher_icons: ^0.13.1
+flutter:
+  uses-material-design: true
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon.png"
+  adaptive_icon_background: "#121417"
+  adaptive_icon_foreground: "assets/icon_fg.png"
